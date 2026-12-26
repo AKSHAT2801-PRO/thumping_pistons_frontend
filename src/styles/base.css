@@ -1,0 +1,140 @@
+/* Thumping Tachometer is the brand font. The two woff2 files are in src/assets/fonts.
+   In normal text we switch on "ss01", which gives a plain O and I. Big headings keep
+   the speedometer O and the connecting-rod I. */
+@font-face { font-family: 'Thumping Tachometer'; font-weight: 400; font-display: swap; src: url('../assets/fonts/ThumpingTachometer-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Thumping Tachometer'; font-weight: 700; font-display: swap; src: url('../assets/fonts/ThumpingTachometer-Bold.woff2') format('woff2'); }
+
+/* ---------- Colours. Dark is the default, light is chosen in Settings ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #0c0a09;
+  --ink: #f1e6cc;
+  --soft: #cdbfa3;
+  --dim: #a59880;
+  --ember: #ff8a4c;
+  --on-ember: #1c0e06;
+  --line: rgba(241, 230, 204, .15);
+
+  --glass-top: rgba(241, 230, 204, .115);
+  --glass-low: rgba(241, 230, 204, .04);
+  --glass-edge: rgba(255, 244, 220, .2);
+  --glass-shine: rgba(255, 246, 226, .26);
+  --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, .75);
+  --solid: #1d1713;
+
+  --glow-a: rgba(232, 120, 52, .3);
+  --glow-b: rgba(168, 88, 46, .28);
+  --topo: rgba(241, 230, 204, .085);
+
+  --metal-1: #fff6e2;
+  --metal-2: #f1dcb4;
+  --metal-3: #e8a070;
+
+  --art: #f1e6cc;
+  --art-cut: #1b1511;
+  --art-glass: rgba(241, 230, 204, .2);
+  --art-shadow: rgba(0, 0, 0, .45);
+
+  --ridge-0: #1d1511;
+  --ridge-1: #16100d;
+  --ridge-2: #0c0a09;
+}
+:root[data-mode='light'] {
+  color-scheme: light;
+  --bg: #ece1cb;
+  --ink: #201812;
+  --soft: #4b3f33;
+  --dim: #6d5f4e;
+  --ember: #b3440f;
+  --on-ember: #fff6e8;
+  --line: rgba(32, 24, 18, .16);
+
+  --glass-top: rgba(255, 252, 244, .74);
+  --glass-low: rgba(255, 250, 238, .44);
+  --glass-edge: rgba(255, 255, 255, .85);
+  --glass-shine: #fff;
+  --glass-shadow: 0 18px 44px -20px rgba(94, 62, 30, .42);
+  --solid: #f8f0e0;
+
+  --glow-a: rgba(233, 138, 72, .5);
+  --glow-b: rgba(206, 158, 98, .5);
+  --topo: rgba(78, 52, 28, .13);
+
+  --metal-1: #2b2019;
+  --metal-2: #3a2a1f;
+  --metal-3: #7a3f1c;
+
+  --art: #2a2019;
+  --art-cut: #f3e9d6;
+  --art-glass: rgba(42, 32, 25, .16);
+  --art-shadow: rgba(60, 38, 16, .2);
+
+  --ridge-0: #dccaa9;
+  --ridge-1: #cfb992;
+  --ridge-2: #ece1cb;
+}
+
+/* ---------- Page ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--soft);
+  font: 700 17px/1.6 'Thumping Tachometer', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* Kept apart from the font shorthand above, which would reset it */
+#root { font-feature-settings: 'ss01'; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.6vw, 68px); letter-spacing: -.01em; }
+h2 { font-size: clamp(27px, 3.2vw, 38px); }
+h3 { font-size: 22px; }
+a { color: inherit; }
+img, svg, video { max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button, input, select { font-feature-settings: 'ss01'; }
+button { cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--ember); outline-offset: 3px; }
+::selection { background: var(--ember); color: var(--on-ember); }
+
+.wrap { width: min(1220px, 100% - 40px); margin-inline: auto; }
+.section { margin-top: clamp(64px, 9vw, 112px); }
+.page { padding-top: 132px; }
+.page-head { max-width: 760px; margin-bottom: 34px; }
+.lead { font-size: 18.5px; margin-top: 16px; max-width: 60ch; text-wrap: pretty; }
+.muted { color: var(--dim); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 50; top: -60px; left: 16px; padding: 10px 18px; background: var(--ember); color: var(--on-ember); border-radius: 12px; }
+.skip:focus { top: 12px; }
+
+/* ---------- Glass ---------- */
+.glass {
+  background: linear-gradient(155deg, var(--glass-top), var(--glass-low) 62%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-radius: 26px;
+}
+
+/* ---------- Backdrop ---------- */
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); }
+.backdrop i { position: absolute; }
+.glow { width: 90vmax; height: 90vmax; border-radius: 50%; }
+.glow-a { top: -34vmax; right: -26vmax; background: radial-gradient(closest-side, var(--glow-a), transparent); }
+.glow-b { bottom: -46vmax; left: -32vmax; background: radial-gradient(closest-side, var(--glow-b), transparent); }
+.topo { inset: 0; background: var(--topo); -webkit-mask: url('../assets/topo.svg') center / cover; mask: url('../assets/topo.svg') center / cover; }
+
+@media (max-width: 860px) {
+  .wrap { width: calc(100% - 32px); }
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .page { padding-top: 104px; }
+  .glass { border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+:root[data-still] *, :root[data-still] *::before, :root[data-still] *::after { animation: none !important; transition: none !important; }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thumping Pistons</title>
+    <meta name="description" content="Bike comparisons, specs and rides from India. Compare motorcycles and scooters side by side and watch every 1 v 1 from Thumping Pistons." />
+    <meta property="og:title" content="Thumping Pistons" />
+    <meta property="og:description" content="Honest 1 v 1 bike comparisons and full specs, made for Indian roads." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0c0a09" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      /* Set the saved theme before the first paint, so the page never flashes. */
+      try {
+        const s = JSON.parse(localStorage.getItem('tp-settings') || '{}')
+        document.documentElement.dataset.mode = s.mode === 'light' ? 'light' : 'dark'
+        if (s.motion === false) document.documentElement.dataset.still = ''
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
